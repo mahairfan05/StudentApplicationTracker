@@ -1,0 +1,104 @@
+/* AI review section */
+
+.ai-review-section {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e5eaf1;
+}
+
+.ai-review-heading {
+  margin-bottom: 20px;
+}
+
+.ai-review-heading h2 {
+  margin: 7px 0;
+  color: #17365d;
+  font-size: 22px;
+}
+
+.ai-review-heading p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-review-card {
+  margin-bottom: 14px;
+  padding: 17px;
+  background: #f8faff;
+  border: 1px solid #e3eaf3;
+  border-radius: 10px;
+}
+
+.ai-review-card h3 {
+  margin: 0 0 12px;
+  color: #17365d;
+  font-size: 15px;
+}
+
+.ai-review-card p,
+.ai-review-card li {
+  color: #59677a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ai-review-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.ai-review-card li {
+  margin-bottom: 7px;
+}
+
+.ai-generated-draft {
+  background: #fff;
+}
+
+.ai-generated-draft .application-field {
+  margin-top: 16px;
+}
+
+.ai-generated-draft input,
+.ai-generated-draft textarea,
+.ai-generated-draft select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ai-review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.ai-review-actions .application-generate {
+  width: 100%;
+}
+
+.ai-edit-again {
+  padding: 11px;
+  color: #244c78;
+  background: #edf3fa;
+  border: 1px solid #dce6f2;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-edit-again:hover {
+  background: #e2ebf6;
+}
+
+@media (max-width: 600px) {
+  .ai-review-section {
+    margin-top: 22px;
+  }
+
+  .ai-review-card {
+    padding: 13px;
+  }
+}

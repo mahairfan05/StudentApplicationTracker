@@ -1,0 +1,71 @@
+.landing-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #dceaff;
+}
+
+.landing-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #dceaff;
+}
+
+.landing-artwork img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.landing-card-link {
+  position: absolute;
+  z-index: 1;
+  top: 45.8%;
+  width: 23.3%;
+  height: 37.1%;
+  border-radius: 28px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.teacher-card-link { left: 51%; }
+.student-card-link { left: 25.7%; }
+
+.landing-admin-link {
+  position: absolute;
+  z-index: 2;
+  right: max(16px, 3.5%);
+  bottom: max(12px, 2.2%);
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 7px;
+  background: rgba(15, 38, 72, .84);
+  color: #fff;
+  font-size: clamp(12px, .9vw, 14px);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+.landing-admin-link:hover,
+.landing-admin-link:focus-visible {
+  background: #123c72;
+  text-decoration: underline;
+}
+
+.landing-card-link:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px #1555c9;
+}
