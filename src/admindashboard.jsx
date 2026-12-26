@@ -288,7 +288,7 @@ function AdminDashboard() {
 
     // Applications waiting for first assignment
     const unassignedApplications = applications.filter(
-        app => !app.assigned_to
+        app => !app.assigned_to && (app.status || 'Pending').toLowerCase() === 'pending'
     );
 
     // One-time teacher assignment
