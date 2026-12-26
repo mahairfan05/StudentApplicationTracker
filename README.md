@@ -1,16 +1,77 @@
-# React + Vite
+# 🎓 Student Application Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An intelligent, web-based Student Application Tracking System designed to streamline academic application management, review, and approval processes. The platform connects students, teachers, and administrators through dedicated dashboards, automated notifications, and AI-powered application analysis.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 👨‍🎓 Student Portal
+- Student registration and authentication.
+- Submit and manage academic applications.
+- View application status and approval decisions.
+- Track application history.
+- Receive notifications about application updates.
+- View teacher and administrator feedback.
 
-## React Compiler
+### 👩‍🏫 Teacher Portal
+- Dedicated teacher dashboard.
+- View assigned student applications.
+- Review application details and supporting documents.
+- Analyze attached PDF documents.
+- Provide feedback and comments.
+- Respond to assigned applications.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 👨‍💼 Admin Portal
+- Administrative dashboard.
+- Manage student and teacher records.
+- View and manage applications.
+- Assign applications to teachers.
+- Monitor application progress.
+- Manage application approval workflows.
 
-## Expanding the ESLint configuration
+### 🤖 AI-Powered Application Analysis
+- AI-assisted application analysis using Ollama.
+- PDF-aware document processing.
+- Extract relevant information from application attachments.
+- Analyze application content and supporting evidence.
+- Generate urgency recommendations with reasoning.
+- Provide evidence-based insights to support application reviews.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🔔 Notification System
+- Notifications for application updates.
+- Student notifications for decisions and feedback.
+- Application workflow updates.
+- Supabase-powered notification management.
+
+### 📄 Document Management
+- PDF application attachments.
+- Private Supabase Storage integration.
+- Secure document access based on application permissions.
+- PDF text extraction for AI analysis.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend |
+| Vite | Development and build tool |
+| JavaScript | Application development |
+| CSS | Styling and responsive UI |
+| Node.js | Backend runtime |
+| Express.js | Backend API |
+| Supabase | Database, authentication and storage |
+| PostgreSQL | Relational database |
+| Ollama | Local AI model integration |
+| PDF Processing | Application document extraction |
+| Git & GitHub | Version control |
+
+## 📁 Project Structure
+
+```text
+StudentApplicationTracker/
+│
+├── api/
+│   └── generate-application.js
+│
+├── backend/
+│   ├── aiProviders/
+│   │   └── oll
