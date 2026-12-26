@@ -21,26 +21,30 @@ async function getTeacherProfile(userId) {
         .maybeSingle();
 }
 
-async function redirectUser(userId, navigate) {
-    const { data: admin, error: adminError } =
-        await getDepartmentAdmin(userId);
+async function redirectUser(userId, navigate, requestedRole) {
+    if (requestedRole === 'TEACHER') {
+        const [adminResult, departmentAdminResult] = await Promise.all([
+            supabase.from('admins').select('id').eq('id', userId).maybeSingle(),
+            getDepartmentAdmin(userId),
+        ]);
 
-    if (adminError) throw adminError;
+        if (adminResult.error) throw adminResult.error;
+        if (departmentAdminResult.error) throw departmentAdminResult.error;
 
-    if (admin) {
-        navigate('/admin/dashboard', {
-            replace: true,
-            state: { admin }
-        });
-        return;
-    }
+        if (adminResult.data || departmentAdminResult.data) {
+            await supabase.auth.signOut({ scope: 'local' });
+            throw new Error('This account is registered as an admin. Please use Admin Sign In.');
+        }
 
-    const { data: teacher, error: teacherError } =
-        await getTeacherProfile(userId);
+        const { data: teacher, error: teacherError } =
+            await getTeacherProfile(userId);
 
-    if (teacherError) throw teacherError;
+        if (teacherError) throw teacherError;
+        if (!teacher) {
+            await supabase.auth.signOut({ scope: 'local' });
+            throw new Error('This account is not registered as a teacher.');
+        }
 
-    if (teacher) {
         navigate('/tdashboard', {
             replace: true,
             state: { teacher }
@@ -48,11 +52,29 @@ async function redirectUser(userId, navigate) {
         return;
     }
 
-    await supabase.auth.signOut({ scope: 'local' });
+    const { data: admin, error: adminError } = await supabase
+        .from('admins')
+        .select('id, full_name, email')
+        .eq('id', userId)
+        .maybeSingle();
 
-    throw new Error(
-        'This account is not registered as an admin or teacher.'
-    );
+    if (adminError) throw adminError;
+
+    const { data: departmentAdmin, error: departmentAdminError } =
+        await getDepartmentAdmin(userId);
+
+    if (departmentAdminError) throw departmentAdminError;
+
+    if (admin || departmentAdmin) {
+        navigate('/admin/dashboard', {
+            replace: true,
+            state: { admin: admin || departmentAdmin }
+        });
+        return;
+    }
+
+    await supabase.auth.signOut({ scope: 'local' });
+    throw new Error('This account is not registered as an administrator.');
 }
 
 function Admin() {
@@ -77,7 +99,7 @@ function Admin() {
 
                 await redirectUser(data.user.id, (path, options) => {
                     if (active) navigate(path, options);
-                });
+                }, loginRole);
             } catch (err) {
                 if (active) {
                     console.error('Session verification error:', err);
@@ -91,7 +113,7 @@ function Admin() {
         return () => {
             active = false;
         };
-    }, [navigate]);
+    }, [loginRole, navigate]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -112,7 +134,7 @@ function Admin() {
                 throw new Error('Login failed. Please try again.');
             }
 
-            await redirectUser(data.user.id, navigate);
+            await redirectUser(data.user.id, navigate, loginRole);
 
         } catch (submitError) {
             console.error('Common login error:', submitError);
