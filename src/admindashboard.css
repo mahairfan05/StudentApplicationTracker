@@ -772,6 +772,16 @@
     overflow-wrap: anywhere;
 }
 
+.admin-submitted-application {
+    margin: 16px 0;
+}
+
+.admin-submitted-application h3 {
+    margin: 0 0 9px;
+    color: #253247;
+    font-size: 15px;
+}
+
 .admin-forward-box {
     border-top: 1px solid #edf0f5;
     padding: 18px 0;

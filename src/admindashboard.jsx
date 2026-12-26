@@ -985,6 +985,13 @@ function AdminDashboard() {
                             </div>
                         </details>
 
+                        <section className="admin-submitted-application" aria-labelledby="admin-submitted-application-title">
+                            <h3 id="admin-submitted-application-title">Submitted Application</h3>
+                            <div className="admin-application-content">
+                                {selectedApplication.content || 'No application content.'}
+                            </div>
+                        </section>
+
                         <div className="admin-ai-review">
                             <h3>AI Application Intelligence</h3>
                             <button

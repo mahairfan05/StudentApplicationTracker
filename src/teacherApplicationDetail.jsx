@@ -357,6 +357,10 @@ function TeacherApplicationDetail() {
                             </dd>
                         </div>
                     </dl>
+                    <section className="teacher-submitted-application" aria-labelledby="teacher-submitted-application-title">
+                        <h3 id="teacher-submitted-application-title">Submitted Application</h3>
+                        <p>{application.content || 'No application content was provided.'}</p>
+                    </section>
                     <section className="teacher-ai-summary-panel" aria-label="AI application summary">
                         <h3>AI Application Intelligence</h3>
                         {!aiAnalysis && application.ai_category && <>
